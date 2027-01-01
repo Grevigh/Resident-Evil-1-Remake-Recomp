@@ -1,31 +1,28 @@
-# Resident Evil 1 Remake — proyecto privado de recompilación
+# Resident Evil 1 Remake — proyecto de recompilación
 
-Este repositorio fue creado como **privado** para recuperar y organizar el proyecto de port de la versión de GameCube. Mantenerlo privado, no incluir imágenes de disco ni publicar archivos derivados del juego. La privacidad no sustituye la autorización o licencia correspondiente.
+Proyecto experimental de Grevigh para explorar un port de la versión de GameCube a Android mediante recompilación estática.
 
-## Estado de la importación
+## Estado del repositorio
 
-**Pendiente:** este repositorio todavía no contiene los archivos del proyecto. Los enlaces y la información siguientes proceden del resumen facilitado por Grevigh y no han sido verificados de manera independiente. Antes de subir archivos, revisar su contenido, licencias y datos sensibles.
+**Los archivos del proyecto aún no están importados.** Este README resume información proporcionada por el responsable del proyecto; ni el código ni las pruebas han sido revisados de forma independiente. No hay un juego ejecutable confirmado ni una versión jugable publicada aquí.
 
-## Fuentes señaladas en el resumen
+## Actualización informada: sesión 28, v0.4.81-wip
 
-- Paquete de proyecto (identificado como v0.4.79-wip, sesión 26): https://qu.ax/94Jbj
-- Sello de respaldo identificado como v0.4.80-wip: https://qu.ax/svWQ9
-- Otro sello mencionado en la guía (v0.4.79): https://qu.ax/aypmd
-- Masters de los discos en Drive (según el resumen):
-  - Disco 1: https://drive.google.com/file/d/1265Oefx0BrapBLaDsqaM3fdKI-nXhqlI/view?usp=drivesdk
-  - Disco 2: https://drive.google.com/file/d/1R8VbZoVuAGDWezFjE96f1SFZ_dusdz22/view?usp=drivesdk
+- Se informó de una APK experimental Shell B4 para Android ARM64, compilada con NDK r27c y diseñada para probar Vulkan 1.1 y mostrar un triángulo.
+- **Fallo reportado por el usuario:** la APK se cierra al abrirse. La causa aún no está diagnosticada y la validación en el dispositivo está pendiente.
+- Se informó de cuatro correcciones del esqueleto Android (E-090), de una restauración v15, una suite con 12 pruebas y dos regresiones coincidentes. Estos resultados no se han comprobado aquí.
+- Se informó de un paquete completo v0.4.81-wip y un respaldo de la misma versión; su contenido e integridad no se han podido verificar aquí.
+- Siguiente tarea técnica propuesta: mapeador de registros BP a TEV, seguida de integración y pruebas. Las estimaciones previas de avance y plazos son orientativas y no verificadas.
 
-Los enlaces externos podrían caducar o requerir permisos; no constituyen por sí solos una copia independiente verificada. El resumen fecha algunos archivos el 1 de enero de 2027, fecha posterior a la solicitud del 31 de diciembre de 2026 en Venezuela: comprobarla en los archivos originales.
+## Contenido previsto y precauciones
 
-## Resumen de lo reportado (sin verificar)
-
-El paquete v0.4.79-wip incluiría SegundoCerebro, documentación, código, pruebas, shell Android, herramientas y evidencias, además de DOL y código generado a partir del juego. No incluiría ISOs ni ciertos artefactos regenerables. Se reportó que el sello v0.4.80-wip incluye trabajo posterior sobre GX TEV, con pruebas y regresión. Todavía no se han comprobado ni el contenido ni los resultados.
-
-El resumen estima futuras tareas como mapeo BP→TEV, generación SPIR-V e integración del bucle. Las estimaciones de avance y plazos no están verificadas y no deben considerarse garantías. La prueba funcional en el teléfono tampoco ha sido verificada aquí.
+La documentación proporcionada describe código, pruebas, shell Android y herramientas, pero advierte que algunos paquetes también contienen archivos derivados del juego. **No publicar imágenes de disco, ejecutables originales ni código derivado sin verificar derechos y licencias.** No se incluyen los discos ni datos del juego en este repositorio.
 
 ## Próximos pasos
 
-1. Obtener el paquete y el sello; comprobar sus hashes completos y su integridad antes de extraerlos de forma segura.
-2. Inspeccionar los archivos, las licencias y los posibles secretos; distinguir los contenidos privados derivados del juego.
-3. Importar el árbol adecuado sin sobrescribir trabajo más reciente; conservar los originales como copias separadas y verificar cada copia.
-4. Revisar documentación, ejecutar pruebas reproducibles e informar resultados antes de continuar con la implementación.
+1. Recuperar y verificar los archivos originales y sus hashes completos.
+2. Revisar licencias, secretos y contenido antes de decidir qué puede publicarse.
+3. Reproducir las pruebas y diagnosticar el cierre de la APK con un registro de error, sin dar por hecho la causa.
+4. Mantener copias de seguridad privadas e independientes del repositorio público.
+
+Proyecto no oficial, sin afiliación declarada con Capcom.
