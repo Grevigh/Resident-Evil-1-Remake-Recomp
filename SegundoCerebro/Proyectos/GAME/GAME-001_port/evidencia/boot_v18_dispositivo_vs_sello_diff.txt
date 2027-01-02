@@ -1,0 +1,11 @@
+# Diff boot v1.8 dispositivo vs sello host (frontera r5 E-064, 1.5M bloques)
+# fuente: informe_v18_2027-01-02_011023_usuario.txt (sesión v1.8, 2027-01-02 05:09:04 UTC)
+# sello : evidencia/boot_v18_host.txt (host, receta r5 dspsem+BOOT_DSP_TASK)
+# líneas dispositivo=646 sello_host=646 identicas=644 difieren=2
+
+L2
+  dispositivo: == cargando /storage/emulated/0/Android/data/com.game001.shell/files/GAME001_dol.bin (RAM 24.0 MB)
+  sello host : == cargando /home/z/my-project/download/GAME-001_main_dol_GBP08.bin (RAM 24.0 MB)
+L646
+  dispositivo: [game-boot] terminado rc=0 duracion=0.6s (budget 1500000 bloques)
+  sello host : [game-boot] terminado rc=0 duracion=0.1s (budget 1500000 bloques)
