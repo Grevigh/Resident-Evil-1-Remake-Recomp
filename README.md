@@ -6,6 +6,17 @@ Proyecto experimental de Grevigh para explorar un port de la versión de GameCub
 
 **Los archivos del proyecto aún no están importados en GitHub.** Este README resume información proporcionada por el responsable; ni el código ni las pruebas han sido revisados de forma independiente. No hay un juego ejecutable confirmado ni una versión jugable publicada aquí.
 
+## Avances informados: sesiones 36–37, Shell B4 v1.7–v1.8
+
+El responsable compartió un resumen de **Port-5b y Port-5c**, junto con un fragmento truncado de un registro host. No se han revisado los paquetes, los binarios, el diff completo ni los logs originales; estas son afirmaciones reportadas, no pruebas reproducidas de forma independiente.
+
+- **v1.7 / Port-5b:** se reporta una comparación del arranque del dispositivo con el sello de escritorio: mismos hitos principales y resumen, con diferencias de ruta y duración. Se afirma que el DOL extraído coincide con el sello; falta verificar los archivos y el hash completo. Esto no demuestra determinismo de todo el juego ni jugabilidad.
+- **v1.8 / Port-5c:** se informan una frontera r5 de 1.500.000 bloques, el hito `BOOT_DSP_TASK`, un puente de memoria E-101, telemetría `gxfifo` y protección de arranque único. Su código y la APK siguen sin verificar.
+- **E-069:** el resumen describe una prueba host de 100 millones de bloques sin superar la espera del hilo principal. El fragmento recibido no llega al resumen final, por lo que la causa y el resultado completo quedan pendientes de comprobar.
+- **Límite actual:** el propio informe señala pantalla verde de prueba y `vkSubmitGxFrame=0`; no acredita geometría del juego, audio ni una versión jugable. No confundir el arranque parcial informado con gameplay.
+
+La [bitácora detallada de las sesiones 36 y 37](docs/GAME001_SESIONES_36_37.md) recoge la cronología, las cifras aportadas, los límites de la evidencia y los próximos pasos.
+
 ## Informe de dispositivo: Shell B4 v1.6, sesión 35
 
 El responsable compartió un registro identificado como **GAME-001 Shell B4 v1.6 (s35)**, fechado el 2027-01-02 01:21:26 UTC. Es evidencia aportada por el usuario, no una prueba reproducida ni una verificación independiente del código o de la APK. El texto recibido quedó truncado al final.
@@ -64,7 +75,7 @@ La documentación proporcionada describe código, pruebas, shell Android y herra
 
 1. Recuperar y verificar los archivos originales y sus hashes completos.
 2. Revisar licencias, secretos y contenido antes de decidir qué puede publicarse directamente en el repositorio.
-3. Verificar la APK y el código de la v1.6; reproducir la prueba visual y revisar los cálculos de FPS tras pausas y reanudaciones. No confundir la shell con una versión jugable.
+3. Verificar las APK y el código de v1.6–v1.8; contrastar los logs y sellos originales, reproducir las pruebas y revisar FPS, E-069 y el puente de memoria. No confundir la shell con una versión jugable.
 4. Mantener copias de seguridad privadas e independientes del repositorio público.
 
 Proyecto no oficial, sin afiliación declarada con Capcom.
