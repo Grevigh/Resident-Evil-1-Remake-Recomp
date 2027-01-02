@@ -1,81 +1,55 @@
-# Resident Evil 1 Remake — proyecto de recompilación
+# Resident Evil 1 Remake Recomp — GAME-001 · Estado s38 (2027-01-02)
 
-Proyecto experimental de Grevigh para explorar un port de la versión de GameCube a Android mediante recompilación estática.
+Port nativo Android de un juego GameCube por **recompilación estática** (sin emulación de instrucciones a alto nivel: el código del juego corre recompilado a C sobre ARM64). Árbol de trabajo: `SegundoCerebro/` (documentación viva), `SegundoCerebro/Proyectos/GAME/GAME-001_port/` (el port), `scripts/` (recetas reproducibles), `download/GAME-001_ShellB4/` (las APK).
 
-## Estado del repositorio
+## Estado hoy (sesión 38, v0.4.88-wip + Shell B4 v1.9_s38)
 
-**Los archivos del proyecto aún no están importados en GitHub.** Este README resume información proporcionada por el responsable; ni el código ni las pruebas han sido revisados de forma independiente. No hay un juego ejecutable confirmado ni una versión jugable publicada aquí.
+- **Port ≈ 60 %** (estimación honesta; desglose en `SegundoCerebro/03_BITACORA_GENERAL.md`, incluido en el paquete espejo).
+- **Port-5b VALIDADO EN DISPOSITIVO** (s37): el juego real arranca en la shell — bloque `[boot]` de 273 líneas idéntico al sello de escritorio, IRQ real @688233, primer push GX @690776, rc=0.
+- **Port-5c VALIDADO EN DISPOSITIVO** (s38): frontera r5 E-064 cruzada — `BOOT_DSP_TASK completada=1 @715841`, 1.5M bloques / 0 fallos dispatch / 350 IRQs reales / 958 pushes GX / pc final = idle del OS guest (0x80151E08). DOL del dispositivo = SHA `9fe8d62c…acef4` idéntico al canónico (3 veces).
+- **E-069 ATACADA (s38)**: en host se demostró que **la cadena de despertar del OS guest FUNCIONA** — el juego arma el decrementer (@698374), al expirar (@1642619) el OS entero despierta (109 excepciones DEC, 1470 IRQs, 27.887 MSR, 3 hilos alternando) y muere determinista en rc=2 @3738480 porque `OSSwitchContext` restaura un **contexto a cero** (pared redefinida; el seed del ctx ya se conoce por E-066). Resumen: `SegundoCerebro/Proyectos/GAME/GAME-001_port/evidencia/E069_AVANCE_s38.md`.
+- **Shell B4 v1.9_s38** (versionCode 11): lleva el experimento al teléfono (receta r5 + BOOT_DEC_IRQ + BOOT_VI_FLAGS + budget 20M). El `rc=2`/`[STOP]` final es **el resultado esperado**, no un crash. Espejo verificado: https://qu.ax/JTtYa · APK SHA-256 `932a811f518f968900be886e6d80b7d29d787d37e1a2185e16b222e98d368e81`.
+- `vkSubmitGxFrame=0 batches` sigue siendo NORMAL hasta cruzar E-069: la pantalla verde es el triángulo de prueba (B-4), no el juego dibujando.
 
-## Avances informados: sesiones 36–37, Shell B4 v1.7–v1.8
+## Qué hay EN ESTE REPOSITORIO (y qué vive en los espejos)
 
-El responsable compartió un resumen de **Port-5b y Port-5c**, junto con un fragmento truncado de un registro host. No se han revisado los paquetes, los binarios, el diff completo ni los logs originales; estas son afirmaciones reportadas, no pruebas reproducidas de forma independiente.
+**En el repo (texto, recuperable siempre)**: este índice, `docs/` (auditoría previa preservada + sesiones 36-38 + delta de código v1.9), el **código fuente completo de la Shell B4 v1.9** (Java + C puente), las **INSTRUCCIONES v1.9**, la receta completa del experimento E-069 y su evidencia resumida.
 
-- **v1.7 / Port-5b:** se reporta una comparación del arranque del dispositivo con el sello de escritorio: mismos hitos principales y resumen, con diferencias de ruta y duración. Se afirma que el DOL extraído coincide con el sello; falta verificar los archivos y el hash completo. Esto no demuestra determinismo de todo el juego ni jugabilidad.
-- **v1.8 / Port-5c:** se informan una frontera r5 de 1.500.000 bloques, el hito `BOOT_DSP_TASK`, un puente de memoria E-101, telemetría `gxfifo` y protección de arranque único. Su código y la APK siguen sin verificar.
-- **E-069:** el resumen describe una prueba host de 100 millones de bloques sin superar la espera del hilo principal. El fragmento recibido no llega al resumen final, por lo que la causa y el resultado completo quedan pendientes de comprobar.
-- **Límite actual:** el propio informe señala pantalla verde de prueba y `vkSubmitGxFrame=0`; no acredita geometría del juego, audio ni una versión jugable. No confundir el arranque parcial informado con gameplay.
+**En los espejos qu.ax (binarios + árbol completo, verificados byte-a-bit)**:
 
-La [bitácora detallada de las sesiones 36 y 37](docs/GAME001_SESIONES_36_37.md) recoge la cronología, las cifras aportadas, los límites de la evidencia y los próximos pasos.
+| Enlace | Contenido | SHA-256 | Vence |
+|---|---|---|---|
+| https://qu.ax/4ekOZ | Paquete repo v0.4.88wip (árbol s37 completo, 979 entradas, 95 MB) | `852af7b9…d12a` | ~2027-02-01 |
+| https://qu.ax/Tj2fa | Sello v0.4.88-wip autocontenido (98.5 MB) | `0dd7ebd1…5771` | ~2027-02-01 |
+| https://qu.ax/JTtYa | APK v1.9_s38 + INSTRUCCIONES (zip 6.9 MB) | `d86e1f00…6395` | ~2027-02-01 |
+| https://qu.ax/jMhps | APK v1.8_s37 (zip) | `ab38fa61…2f00` | ~2027-02-01 |
 
-## Informe de dispositivo: Shell B4 v1.6, sesión 35
+Patrón de descarga directa: `https://qu.ax/x/{id}.gz` (tar) o `https://qu.ax/x/{id}.zip` (zip), con User-Agent de navegador y Referer `https://qu.ax/{id}`.
 
-El responsable compartió un registro identificado como **GAME-001 Shell B4 v1.6 (s35)**, fechado el 2027-01-02 01:21:26 UTC. Es evidencia aportada por el usuario, no una prueba reproducida ni una verificación independiente del código o de la APK. El texto recibido quedó truncado al final.
+**NO está en el repo ni en los espejos por diseño**: las ISO del juego (2.9 GB, copyright), el keystore de firma (secreto; los binarios publicados son los firmados con él) y artefactos regenerables de build. El DOL principal (`9fe8d62c…acef4`, 2.173.696 B) viaja DENTRO de cada APK como asset.
 
-- **Dispositivo registrado:** Infinix X6725, UMS9230E, GPU Mali-G57, Android 15 (SDK 35).
-- **Vulkan:** el registro informa versión de instancia 1.3.0, API GPU 1.3.278, superficie de 1526 × 720, cinco imágenes de swapchain y formato R8G8B8A8_UNORM. Declara inicialización correcta del pipeline y `vkCmdDraw` de prueba.
-- **Carga nativa:** el historial del launcher de la v1.6 registra `dlopen correcto`. Hay entradas históricas también para v1.4 y v1.5; estas no validan por sí mismas el binario v1.3.
-- **Bucle:** se registraron 3477 fotogramas en 57,9 segundos (~60 fps) durante el primer ciclo. Esto mide la shell de prueba, no el juego. El registro indica que la pantalla verde completa corresponde al triángulo de prueba; no se adjuntó captura visual independiente.
-- **Ciclo de vida:** se registran pausa, destrucción de ventana y detención del bucle; al reanudar, se reinicializa Vulkan. En dos ciclos posteriores breves vuelve a detenerse al destruirse la ventana. Los FPS de miles en esos ciclos son artefactos de cálculo: el contador de frames parece acumulado y el tiempo se reinicia; no reflejan el rendimiento real.
-- **Límites:** `vkSubmitGxFrame=0` lotes significa que la shell de prueba no está enviando lotes del juego; el propio informe indica que el juego aún no arranca. No prueba jugabilidad, audio audible ni compatibilidad general. No se recibió el código, la APK ni el archivo de crash completo; no se ha comprobado su integridad.
+## Política de recuperación (el sandbox se recicla, el conocimiento no)
 
-## Actualización informada: sesiones 29–31, v0.4.84-wip
+1. **Este repositorio = índice autoritativo + código fuente clave**. Si el sandbox pierde algo, se reconstruye desde aquí + los espejos.
+2. **Paquete v0.4.88wip (qu.ax/4ekOZ) = árbol completo del estado s37** (source + recomp generado + 8 APKs + scripts + docs). Al llegar el informe v1.9 del dispositivo se genera el v0.4.89wip con todo el s38 y se importa completo aquí.
+3. Toda subida nueva se verifica **byte-a-bit por descarga inversa** (SHA-256 cruzado) antes de declararse entregada.
+4. Los sellos (logs de referencia) se comparan línea a línea: cualquier cambio no-aditivo es un bug.
 
-La siguiente información fue proporcionada por el responsable; el paquete, el código y las pruebas aún no se han podido verificar ni importar a este repositorio.
+## Hoja de ruta hacia "jugable"
 
-- Sesión 29: se informó de Shell B4 v1.1 para Android.
-- Sesión 30: se informó de Shell B4 v1.2 con diagnóstico y de un informe obtenido en el dispositivo.
-- Sesión 31: el informe atribuye un fallo de carga nativa a la ausencia de `libc++_shared.so`. Se indica que la v1.3 enlaza la biblioteca estándar de C++ de forma estática e incorpora ajustes de alineación de 16 KB y comprobaciones de build. El alcance exacto del fallo y la solución aún deben comprobarse.
-- No se ha recibido un informe que valide específicamente la v1.3. El informe posterior de la v1.6 se describe arriba; ninguna de estas shells constituye una versión jugable.
-- Se informó de avances en el harness y el renderizador; están pendientes su revisión y la integración de TEV.
+1. **Ahora**: probar la v1.9_s38 en el dispositivo → confirmar los hitos `BOOT_DEC_IRQ` + `[STOP] pc=0x80000000` determinista.
+2. **v1.10 (Port-5e)**: sembrar el ctx a cero con el formato del OS (E-066: ctx+0x198=SRR0=entry, ctx+0x004=sp, ctx+0x19C=0x9032, ctx+0x084=0x80012020) → el hilo principal despierta → el juego entra en su bucle → primeros draws reales (`vkSubmitGxFrame > 0`).
+3. **Port-2d**: TEV fases 2-3 + texturas por el puente E-101 → los draws se ven con el aspecto del juego.
+4. **Port-3**: AAudio real (hoy el audio es silencio con ticks AI).
+5. **Jugable**: controles táctiles mapeados al SI + guardado. El orden 2→3→5 es el camino crítico; cada paso se pre-valida en host y se sella byte-a-bit antes de gastar ciclos de dispositivo.
 
-**Seguridad y derechos:** no se han importado los artefactos del juego ni el keystore. Los archivos derivados del juego requieren una revisión de derechos y deben mantenerse fuera del repositorio público; las claves de firma y sus contraseñas no deben guardarse en Git, ni siquiera en un repositorio privado.
+Proyecto no oficial, sin afiliación con Capcom. Los archivos derivados del juego requieren la copia propia del usuario.
 
-## Actualización histórica informada: sesión 28, v0.4.81-wip
+---
 
-- Se informó de una APK experimental Shell B4 para Android ARM64, compilada con NDK r27c y diseñada para probar Vulkan 1.1 y mostrar un triángulo.
-- **Fallo reportado por el usuario:** la APK se cerraba al abrirse. En ese momento su causa no estaba diagnosticada. Véanse el informe de la v1.6 y la actualización de la sesión 31 arriba; la v1.3 no se ha validado específicamente.
-- Se informó de cuatro correcciones del esqueleto Android (E-090), de una restauración v15, una suite con 12 pruebas y dos regresiones coincidentes. Estos resultados no se han comprobado aquí.
-- Se informó de un paquete completo v0.4.81-wip y un respaldo de la misma versión; su contenido e integridad no se han podido verificar aquí.
-- Siguiente tarea técnica propuesta: mapeador de registros BP a TEV, seguida de integración y pruebas. Las estimaciones previas de avance y plazos son orientativas y no verificadas.
+## Documentación
 
-## Enlaces proporcionados por el responsable
-
-Los enlaces siguientes son externos. Su contenido, integridad, permisos y disponibilidad no se han verificado de forma independiente. Podrían caducar. Las descripciones de contenido proceden del resumen facilitado.
-
-- **APK experimental Shell B4 v1.3:** [página de descarga](https://qu.ax/iiL6R). Se reportó SHA-256 de la APK `2b463ff6ed8681a3bb5af950e518d5e9610b9f3cb41adf88ca9960244d6ea7d9`; no se ha verificado aquí. La validación específica de la v1.3 sigue pendiente; existe un informe posterior de la v1.6.
-- **Paquete para GitHub v0.4.81-wip, sesión 28:** [página de descarga](https://qu.ax/mG3FM) · [enlace directo](https://qu.ax/x/mG3FM.gz). Se reportó SHA-256 abreviado: `d8d320d8…5da481`.
-- **Sello de respaldo v0.4.81-wip:** [página de descarga](https://qu.ax/0EFgZ) · [enlace directo](https://qu.ax/x/0EFgZ.gz). Se reportó SHA-256 abreviado: `91d46737…d9d240`.
-- **APK experimental Shell B4 anterior:** [página de descarga](https://qu.ax/YiECg) · [enlace directo ZIP](https://qu.ax/x/YiECg.zip). El usuario reportó que la APK se cerraba al abrirse. El resumen indica SHA-256 abreviado de la APK `66a45b2f…042d` y del ZIP `b0cc99d1…dfa2c2`.
-- [Paquete para GitHub v0.4.79-wip](https://qu.ax/94Jbj), reemplazado según el resumen por el paquete v0.4.81-wip.
-- [Respaldo v0.4.80-wip](https://qu.ax/svWQ9).
-- [Respaldo v0.4.79-wip](https://qu.ax/aypmd).
-
-### Masters de los discos en Drive
-
-Enlaces proporcionados por el responsable; su acceso depende de los permisos configurados en Drive:
-
-- [Disco 1](https://drive.google.com/file/d/1265Oefx0BrapBLaDsqaM3fdKI-nXhqlI/view?usp=drivesdk).
-- [Disco 2](https://drive.google.com/file/d/1R8VbZoVuAGDWezFjE96f1SFZ_dusdz22/view?usp=drivesdk).
-
-## Contenido previsto y precauciones
-
-La documentación proporcionada describe código, pruebas, shell Android y herramientas, pero advierte que algunos paquetes también contienen archivos derivados del juego. El paquete completo fue descrito con una advertencia de uso en un repositorio privado; estos enlaces son públicos por decisión del responsable. **Revisar derechos, licencias y permisos antes de distribuir imágenes de disco, ejecutables originales o código derivado.** No se han subido los discos ni datos del juego directamente a este repositorio.
-
-## Próximos pasos
-
-1. Recuperar y verificar los archivos originales y sus hashes completos.
-2. Revisar licencias, secretos y contenido antes de decidir qué puede publicarse directamente en el repositorio.
-3. Verificar las APK y el código de v1.6–v1.8; contrastar los logs y sellos originales, reproducir las pruebas y revisar FPS, E-069 y el puente de memoria. No confundir la shell con una versión jugable.
-4. Mantener copias de seguridad privadas e independientes del repositorio público.
-
-Proyecto no oficial, sin afiliación declarada con Capcom.
+- `docs/GAME001_SESIONES_36_38.md` — cronología verificada de las tres últimas sesiones.
+- `docs/GAME001_s38_CODIGO_v1.9.md` — delta exacto de código de la v1.9 sobre la base v1.8.
+- `docs/GAME001_README_AUDITORIA_PREVIA.md` — el README anterior de este repositorio, preservado sin cambios.
+- `docs/GAME001_BACKUPS_SESIONES_28_31.md` y `docs/GAME001_SESIONES_36_37.md` — histórico previo (sin cambios).
